@@ -3,24 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Visual Axis - Photography</title>
+    <title>Eje visual - Fotografía</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="va-photography-body">
+    <canvas id="seccion-canvas" data-brillo="0.7" aria-hidden="true"></canvas>
+
     <header class="va-side-navigation">
       <nav class="va-nav-back" onclick="window.location.href = 'index.html'">
-        [ ← RETURN_TO_AXIS ]
+        [ ← VOLVER_AL_EJE ]
       </nav>
     </header>
 
     <main class="va-page-wrapper">
+      <!-- ==================== VOL.01 : NATURALEZA GRIS ==================== -->
       <div id="vol01" class="va-project-group">
         <header class="va-project-header">
-          <span class="va-meta">SYSTEM_ID: FUJIFILM_FI019 // VOL.01</span>
+          <span class="va-meta">ID_SISTEMA: FUJIFILM_FI019 // VOL.01</span>
           <h1 class="va-project-title">NATURALEZA GRIS</h1>
+        </header>
 
-          <div class="va-prologue-container">
-            <p class="va-prologue-text">
+        <!--
+          LIBRO: las páginas se generan solas leyendo data-folder
+          (carpeta), data-count (número de fotos) y data-ext.
+          data-stitch elige la costura de la portada:
+          asanoha (hoja de cáñamo), kikko (tortuga) o yotsume (4 agujeros).
+          El prólogo es el <template> de abajo y va dentro del libro.
+        -->
+        <div
+          class="va-book"
+          data-folder="img/photography/naturaleza_gris/web"
+          data-stitch="asanoha"
+          data-count="24"
+          data-ext="webp"
+        >
+          <template class="va-cover-template">
+            <span class="va-meta">VOL.01 // PRÓLOGO</span>
+            <h2 class="va-cover-title">NATURALEZA GRIS</h2>
+            <div class="va-technical-divider"></div>
+            <p class="va-cover-text">
               Poco a poco olvidamos que el origen de todo hábitat es la
               naturaleza. Es más, actualmente la naturaleza es una fuente de
               recursos y territorio. Eso, por un lado, nos hace la especie
@@ -32,377 +53,56 @@
               ¿Cómo mi relación con mi entorno determina quienes somos? <br />
               Mayo 25/25
             </p>
-            <div class="va-technical-divider"></div>
-          </div>
-        </header>
+          </template>
+        </div>
 
-        <section class="va-mosaic-container">
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/01.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">01</div>
-          </article>
-
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/02.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">02</div>
-          </article>
-
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/03.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">03</div>
-          </article>
-
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/04.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">04</div>
-          </article>
-
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/05.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">05</div>
-          </article>
-
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/06.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">06</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/07.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">07</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/08.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">08</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/09.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">09</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/10.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">10</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/11.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">11</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/12.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">12</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/13.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">13</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/14.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">14</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/15.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">15</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/16.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">16</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/17.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">17</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/18.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">18</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/19.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">19</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/20.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">20</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/21.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">21</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/22.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">22</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/23.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">23</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/naturaleza_gris/24.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">24</div>
-          </article>
-        </section>
         <footer class="va-terminal-footer">
-          [ STATUS: COMPLETED // TOTAL_PHOTOS: 24 ]
+          [ ESTADO: COMPLETO // TOTAL_FOTOS: 24 ]
         </footer>
+
+        <div class="coment-sitio" data-comentarios="fotografia/naturaleza-gris"></div>
       </div>
 
+      <!-- ==================== VOL.02 : CALLES DESNUDAS ==================== -->
       <div id="vol02" class="va-project-group">
         <header class="va-project-header">
-          <span class="va-meta">SYSTEM_ID: FUJIFILM_FI020 // VOL.02</span>
+          <span class="va-meta">ID_SISTEMA: FUJIFILM_FI020 // VOL.02</span>
           <h1 class="va-project-title">CALLES DESNUDAS</h1>
-          <div class="va-prologue-container">
-            <p class="va-prologue-text">
-              Descripción o prólogo específico para este segundo cuerpo de
-              trabajo.
-            </p>
-            <div class="va-technical-divider"></div>
-          </div>
         </header>
 
-        <section class="va-mosaic-container">
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/01.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">01</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/02.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">02</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/03.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">03</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/04.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">04</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/05.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">05</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/06.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">06</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/07.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">07</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/08.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">08</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/09.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">09</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/10.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">10</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/11.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">11</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/12.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">12</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/13.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">13</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/14.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">14</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/15.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">15</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/16.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">16</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/17.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">17</div>
-          </article>
-          <article
-            class="va-photo-item"
-            style="
-              --va-img: url(&quot;img/photography/calles_desnudas/18.JPG&quot;);
-            "
-          >
-            <div class="va-shutter-overlay">18</div>
-          </article>
-        </section>
+        <div
+          class="va-book"
+          data-folder="img/photography/calles_desnudas/web"
+          data-stitch="kikko"
+          data-count="18"
+          data-ext="webp"
+        >
+          <template class="va-cover-template">
+            <span class="va-meta">VOL.02 // PRÓLOGO</span>
+            <h2 class="va-cover-title">CALLES DESNUDAS</h2>
+            <div class="va-technical-divider"></div>
+            <!--
+              ✏️ EDITA_AQUI: escribe el prólogo de CALLES DESNUDAS
+              dentro del <p> de abajo. Puedes usar <br /> para
+              saltos de línea, igual que en el VOL.01.
+            -->
+            <p class="va-cover-text">
+              [ PRÓLOGO_PENDIENTE // ESCRIBE AQUÍ LA DESCRIPCIÓN DEL PROYECTO ]
+            </p>
+          </template>
+        </div>
+
         <footer class="va-terminal-footer">
-          [ STATUS: COMPLETED // TOTAL_PHOTOS: 18 ]
+          [ ESTADO: COMPLETO // TOTAL_FOTOS: 18 ]
         </footer>
+
+        <div class="coment-sitio" data-comentarios="fotografia/calles-desnudas"></div>
       </div>
     </main>
+
+    <script src="js/libro.js"></script>
+    <script src="js/cielo.js"></script>
+    <script src="js/seccion.js"></script>
+    <script src="js/comentarios.js"></script>
   </body>
 </html>

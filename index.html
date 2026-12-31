@@ -3,97 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Summa Cosmographica - Portfolio</title>
+    <title>Summa Imaginaria - Portafolio</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="va-cosmos-body">
+    <!-- Cielo: estrellas, constelaciones y anillos de astrolabio -->
+    <canvas id="cosmos-canvas"></canvas>
+
     <div class="grid-line line-v"></div>
     <div class="grid-line line-h"></div>
 
     <!-- 1ra sección  -->
-    <nav
-      class="nav-axis axis-n"
-      onclick="window.location.href = 'origami.html'"
-    >
-      [ 01 ] GEOMETRIC_FOLDING / ORIGAMI
-    </nav>
+    <a class="nav-axis axis-n" href="origami.html">
+      [ 01 ] PLEGADO_GEOMÉTRICO
+    </a>
     <!-- 2da sección  -->
-    <nav
-      class="nav-axis axis-s"
-      onclick="window.location.href = 'photography.html'"
-    >
-      [ 02 ] VISUAL_AXIS / PHOTOGRAPHY
-    </nav>
+    <a class="nav-axis axis-s" href="photography.html">
+      [ 02 ] EJE_VISUAL
+    </a>
     <!-- 3ra sección  -->
-    <nav class="nav-axis axis-e" onclick="window.location.href = 'musica.html'">
-      [ 03 ] SONIC_RESONANCE / MÚSICA
-    </nav>
+    <a class="nav-axis axis-e" href="musica.html">
+      [ 03 ] RESONANCIA_SONORA
+    </a>
     <!-- 4ta sección  -->
-    <nav
-      class="nav-axis axis-w"
-      onclick="window.location.href = 'literatura.html'"
-    >
-      [ 04 ] TEXTUAL_MAPS / LITERATURA
-    </nav>
+    <a class="nav-axis axis-w" href="literatura.html">
+      [ 04 ] MAPAS_TEXTUALES
+    </a>
     <!-- 5ta sección  -->
-    <nav class="nav-axis axis-se" onclick="window.location.href = 'cine.html'">
-      [ 05 ] CINEMATIC_FLOW / CINE
-    </nav>
+    <a class="nav-axis axis-se" href="cine.html">
+      [ 05 ] FLUJO_CINEMÁTICO
+    </a>
     <!-- 6ta sección  -->
-    <nav class="nav-axis axis-nw" onclick="window.location.href = 'about.html'">
-      [ 06 ] ABOUT_ME / CONTACT
-    </nav>
+    <a class="nav-axis axis-nw" href="about.html">
+      [ 06 ] SOBRE_MÍ
+    </a>
     <!-- 7ma sección  -->
-    <nav
-      class="nav-axis axis-ne"
-      onclick="window.location.href = 'thoughts.html'"
-    >
-      [ 07 ] RANDOM_THOUGHTS // ARCHIVE
-    </nav>
+    <a class="nav-axis axis-ne" href="thoughts.html">
+      [ 07 ] PENSAMIENTOS_ERRANTES
+    </a>
     <!-- 8va sección  -->
-    <nav
-      class="nav-axis axis-updates"
-      onclick="window.location.href = 'updates.html'"
-    >
-      [ 08 ] SYSTEM_LOG // UPDATES
-    </nav>
+    <a class="nav-axis axis-bookbinding" href="bookbinding.html">
+      [ 08 ] PÁGINAS_COSIDAS
+    </a>
 
     <main class="central-mandala">
       <div class="circle-decoration"></div>
       <div class="info-block">
-        <h1>Diego López</h1>
-        <p class="subtitle">SUMMA IMAGINARIA</p>
+        <h1>Summa Imaginaria</h1>
+        <p class="subtitle">DIEGO LÓPEZ</p>
         <div class="coordinates">
           LAT: <span id="lat-val">4.7110</span>° N / LONG:
-          <span id="long-val">74.0721</span>° W
+          <span id="long-val">74.0721</span>° O
         </div>
       </div>
     </main>
 
-    <script>
-      window.onload = function () {
-        const latSpan = document.getElementById("lat-val");
-        const longSpan = document.getElementById("long-val");
-
-        // Verificamos en la consola si el script encontró los elementos
-        if (latSpan && longSpan) {
-          console.log("Sistema de coordenadas activado.");
-
-          document.addEventListener("mousemove", (e) => {
-            const xPercent = e.clientX / window.innerWidth;
-            const yPercent = e.clientY / window.innerHeight;
-
-            // Mapeo de precisión
-            const dynamicLat = (4.711 + (yPercent - 0.5) * 0.005).toFixed(4);
-            const dynamicLong = (74.0721 + (xPercent - 0.5) * 0.005).toFixed(4);
-
-            latSpan.innerHTML = dynamicLat;
-            longSpan.innerHTML = dynamicLong;
-          });
-        } else {
-          console.error("No se encontraron los IDs lat-val o long-val.");
-        }
-      };
-    </script>
+    <script src="js/figuras.js"></script>
+    <script src="js/cielo.js"></script>
+    <script src="js/cosmos.js"></script>
   </body>
 </html>

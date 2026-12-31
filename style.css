@@ -61,6 +61,10 @@ h1 {
   font-weight: lighter;
   margin-bottom: 0;
 }
+/* El título del índice debe caber dentro del círculo central (300px) */
+.central-mandala h1 {
+  font-size: 1.6rem;
+}
 .subtitle {
   font-size: 0.7rem;
   color: #666;
@@ -107,8 +111,7 @@ h1 {
 .axis-s {
   position: fixed;
   bottom: 30px;
-  left: 20%;
-  transform: translateX(-70%);
+  left: 30px;
 }
 
 /* Laterales rotados para estética técnica */
@@ -146,6 +149,7 @@ h1 {
   right: 30px;
 }
 
+.axis-bookbinding,
 .axis-updates {
   position: fixed;
   bottom: 30px;
@@ -245,13 +249,6 @@ h1 {
   justify-content: center;
   align-items: center;
   gap: 80px;
-  background-color: #000;
-  /* Imagen de fondo geométrica con overlay oscuro */
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
-    url("img/backgrounds/Gemetry01.png");
-  background-size: cover;
-  background-position: center;
   z-index: 1000;
 }
 
@@ -327,17 +324,6 @@ h1 {
    SECCIÓN: GALERÍA DE ORIGAMI (Nivel 02: OWN DESIGNS)
    ============================================================ */
 
-/* Fondo específico para OWN DESIGNS */
-.origami-body.own-designs-active {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
-    url("img/backgrounds/own_design1.png");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
-  transition: background-image 0.5s ease-in-out;
-}
-
 /* Contenedor general de la galería */
 .origami-body .gallery-container {
   display: flex; /* Ahora se controla por JS */
@@ -353,14 +339,6 @@ h1 {
   z-index: 10;
 }
 
-/* Estilo específico (Solo para My Folds) */
-.origami-body .book-layout {
-  padding-left: 17%; /* ¡Aquí corregimos el desvío manualmente! */
-  padding-right: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center; /* Esto lo ancla al eje de Sugiura */
-}
 /* --- NAVEGACIÓN SUPERIOR DE GALERÍA --- */
 
 .origami-body .back-nav {
@@ -401,57 +379,6 @@ h1 {
   transform: translateX(5px);
 }
 
-/* Estilo individual de cada pieza de origami (miniatura) */
-.origami-body .origami-node {
-  width: 220px; /* Ancho de cada miniatura */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-}
-
-.origami-body .node-label {
-  cursor: pointer;
-  display: block; /* Para que ocupe todo el espacio de clic */
-}
-
-/* La imagen en estado de vista previa (Pequeña y elegante) */
-.origami-body .preview-img {
-  width: 200px;
-  height: 200px;
-  object-fit: cover; /* Asegura que la imagen se adapte al tamaño sin deformarse */
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  filter: grayscale(100%) contrast(80%); /* Blanco y negro por defecto */
-  transition: all 0.4s ease-in-out;
-}
-
-/* Efecto al pasar el mouse por encima de la miniatura */
-.origami-body .origami-node:hover .preview-img {
-  filter: grayscale(0%) contrast(100%) brightness(1.1); /* Color al hover */
-  transform: scale(1.03); /* Ligeramente más grande */
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-/* Títulos debajo de la miniatura */
-.origami-body .node-title {
-  margin-top: 15px;
-}
-
-.origami-body .node-title h3 {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #888;
-  margin: 5px 0;
-  text-transform: uppercase;
-  font-weight: lighter;
-  transition: color 0.3s;
-}
-
-.origami-body .origami-node:hover .node-title h3 {
-  color: #fff;
-}
-
 .origami-body .tech-id {
   font-family: "Courier New", Courier, monospace;
   font-size: 8px;
@@ -459,75 +386,6 @@ h1 {
   color: #666;
   display: block;
   margin-bottom: 5px;
-}
-
-/* El "interruptor" invisible para abrir el modal */
-.origami-body .node-switch {
-  display: none; /* Oculta el checkbox */
-}
-
-/* Contenido completo de la pieza (el modal) */
-.origami-body .node-full-content {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(0.9);
-  width: 600px; /* Ancho del modal */
-  max-width: 90vw; /* Máximo ancho en móviles */
-  max-height: 85vh; /* Máxima altura del modal */
-  background: #000;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 40px;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-  z-index: 2000; /* Asegura que esté por encima de todo */
-  overflow-y: auto; /* Permite scroll si el contenido es largo */
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
-  text-align: left; /* Alinea el texto a la izquierda dentro del modal */
-}
-
-/* Imagen ampliada dentro del modal */
-.origami-body .expanded-img {
-  width: 100%;
-  height: auto;
-  margin-bottom: 25px;
-  filter: grayscale(0%); /* La imagen se ve a color aquí */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  padding-bottom: 25px;
-}
-
-/* Estilo del texto descriptivo dentro del modal */
-.origami-body .content-wrapper p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: #cccccc;
-  text-align: justify;
-  margin-bottom: 0;
-  text-transform: none; /* Asegura que no se ponga en mayúsculas */
-}
-
-/* Botón de cierre del modal */
-.origami-body .close-node {
-  display: block;
-  margin-top: 25px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #666;
-  cursor: pointer;
-  text-align: right;
-  transition: color 0.3s;
-}
-
-.origami-body .close-node:hover {
-  color: #fff;
-}
-
-/* Activación del modal al marcar el checkbox */
-.origami-body .node-switch:checked ~ .node-full-content {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
 }
 
 /* Scrollbar minimalista para el modal y la galería */
@@ -543,167 +401,126 @@ h1 {
   background: #000;
 }
 
-/* --- BOTÓN DE CIERRE INFERIOR EN MODAL --- */
+/* --- DISEÑOS PROPIOS: una pieza grande por fila, con su ficha --- */
 
-.origami-body .close-node-bottom {
+.origami-body #own {
+  counter-reset: pieza;
+}
+
+.origami-body .pieza {
+  counter-increment: pieza;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 70px;
+  align-items: center;
+  width: 100%;
+  max-width: 1160px;
+  min-height: calc(100vh - 160px);
+  margin: 0 auto;
+}
+
+.origami-body .pieza img {
   display: block;
-  margin-top: 40px;
-  padding: 15px 0;
-  text-align: center; /* Centrado central como pediste */
+  width: 100%;
+  max-height: 76vh;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  filter: grayscale(100%) contrast(85%);
+  transition: filter 0.7s ease;
+}
+
+.origami-body .pieza:hover img {
+  filter: none; /* El color aparece al pasar el cursor */
+}
+
+.origami-body .pieza:nth-of-type(even) img {
+  order: 2; /* La foto alterna de lado */
+}
+
+.pieza-ficha {
+  text-shadow: 0 0 4px #000, 0 0 10px #000, 0 0 20px #000;
+}
+
+.pieza-ficha::before {
+  content: "DISEÑO_ORIGINAL // REF_" counter(pieza, decimal-leading-zero);
   font-size: 10px;
-  letter-spacing: 4px;
-  color: #444; /* Un gris más oscuro que el texto para no distraer */
-  cursor: pointer;
-  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Línea divisoria sutil */
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-}
-
-.origami-body .close-node-bottom:hover {
-  color: #fff;
-  letter-spacing: 6px; /* Efecto de expansión al hover */
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* --- SECCIÓN CRONOLÓGICA MY FOLDS --- */
-
-.time-range-block {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto 150px auto; /* Espacio vertical entre rangos de tiempo */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.range-header {
-  text-align: center;
-  margin-bottom: 40px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  width: 100%;
-  padding-bottom: 20px;
-}
-
-/* Contenedor del Libro */
-.book-container {
-  width: 100%;
-  position: relative;
-  background: rgba(10, 10, 10, 0.4);
-  padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.book-wrapper {
-  position: relative;
-  height: 500px; /* Altura fija para el libro */
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.book-page {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: all 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  visibility: hidden;
-}
-
-.book-page.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* 1. Estado inicial: Blanco y negro total */
-.book-page img {
-  max-height: 80%;
-  max-width: 90%;
-  object-fit: contain;
-  /* Cambio aquí: Blanco y negro al 100% y un poco de contraste bajo */
-  filter: grayscale(100%) contrast(80%);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-  /* Transición suave para que el color entre con elegancia */
-  transition: all 0.5s ease-in-out;
-}
-
-/* 2. Estado al pasar el cursor (Hover): Recupera el color */
-.book-page:hover img {
-  filter: grayscale(0%) contrast(100%) brightness(1.1);
-  transform: scale(1.02); /* Un ligero acercamiento para dar vida al libro */
-}
-
-.page-info {
-  margin-top: 20px;
-  text-align: center;
-  max-width: 80%;
-}
-
-/* Controles del Libro */
-.book-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 30px;
-  margin-top: 30px;
-}
-
-.book-controls button {
-  background: rgba(255, 255, 255, 0.05); /* Un fondo sutil para darles cuerpo */
-  border: 1px solid rgba(255, 255, 255, 0.2); /* Un marco fino que define el botón */
-  color: #bbb; /* Un gris mucho más claro y legible */
-  font-family: "Courier New", monospace;
-  font-size: 11px; /* Un punto más grande para legibilidad */
   letter-spacing: 3px;
-  padding: 8px 15px; /* Les damos área de clic y presencia visual */
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  text-transform: uppercase;
+  color: #999;
 }
 
-/* Efecto Hover: Para que el usuario sepa que son interactivos */
-.book-controls button:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.15);
-  border-color: #ffffff;
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1); /* Resplandor sutil */
+.pieza-ficha h2 {
+  margin: 14px 0 24px;
+  font-size: 28px;
+  font-weight: lighter;
+  letter-spacing: 8px;
+  color: #fff;
 }
 
-/* El divisor central también necesita resaltar para equilibrar */
-.book-divider {
-  width: 1px;
-  height: 25px;
-  background: rgba(255, 255, 255, 0.4);
+.pieza-ficha dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 24px;
+  margin: 0 0 24px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 13px;
 }
 
-/* --- FONDO ESPECÍFICO PARA MY FOLDS --- */
-
-.origami-body.my-folds-active {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-    url("img/backgrounds/my_folds.png");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed; /* El fondo no se mueve, las secciones sí */
-  transition: background-image 0.5s ease-in-out;
+.pieza-ficha dt {
+  color: #999;
+  letter-spacing: 2px;
 }
 
-/* Ajuste para que el contenedor de Folds permita el crecimiento vertical */
-#folds.gallery-container {
-  flex-direction: column; /* Organiza los bloques de tiempo uno debajo de otro */
-  align-items: center;
-  padding-top: 30px; /* Espacio para los botones de navegación superiores */
-  overflow-y: visible; /* Permite que el scroll del body maneje la altura */
+.pieza-ficha dd {
+  margin: 0;
+  color: #e2e2e2;
 }
 
-/* Efecto de resplandor sutil para los títulos cronológicos sobre este fondo */
-.my-folds-active .range-header h2 {
-  color: #e0e0e0;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+.pieza-ficha p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #ccc;
+}
+
+/* --- MIS PLEGADOS: un libro cosido por periodo --- */
+
+.origami-body #folds {
+  padding: 40px 0 60px;
+}
+
+.periodo {
+  width: 100%;
+  margin-bottom: 60px;
+}
+
+@media (hover: none) {
+  .origami-body .pieza img {
+    filter: none; /* En pantallas táctiles no hay cursor: siempre a color */
+  }
+}
+
+@media (max-width: 760px) {
+  .origami-body .gallery-container {
+    padding: 80px 24px 60px;
+  }
+  .origami-body #folds {
+    padding: 80px 0 40px;
+  }
+  .origami-body .pieza {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    min-height: 0;
+    margin-bottom: 40px;
+  }
+  .origami-body .pieza:nth-of-type(even) img {
+    order: 0;
+  }
+  .pieza-ficha h2 {
+    font-size: 22px;
+    letter-spacing: 5px;
+  }
 }
 
 /* ============================================================
@@ -714,7 +531,7 @@ h1 {
   background-color: #000 !important;
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
-    url("img/backgrounds/photography.png") !important;
+    url("img/backgrounds/web/photography.webp") !important;
   background-size: cover;
   background-attachment: fixed;
   margin: 0;
@@ -851,4 +668,787 @@ h1 {
   color: #333;
   letter-spacing: 5px;
   font-family: monospace;
+}
+
+/* ============================================================
+   SECCIÓN: SUMMA COSMOGRAPHICA (CIELO DEL ÍNDICE)
+   ============================================================ */
+
+/* Canvas del cosmos: detrás de todo, no bloquea clics */
+#cosmos-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Entrada: la página emerge de la oscuridad */
+.va-cosmos-body {
+  animation: va-dawn 1s ease-out;
+}
+
+@keyframes va-dawn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Durante el eclipse el contenido se apaga suavemente */
+body.va-eclipsing .central-mandala,
+body.va-eclipsing .nav-axis,
+body.va-eclipsing .grid-line {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .va-cosmos-body {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   SECCIÓN: VA FLIPBOOK (LIBRO DIGITAL 3D)
+   ============================================================ */
+
+/* Contenedor general del libro */
+.va-book {
+  width: min(92vw, 880px);
+  margin: 0 auto 30px auto;
+}
+
+/* --- Controles del libro --- */
+.va-book-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.va-book-controls button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #bbb;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+}
+
+.va-book-controls button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.va-book-indicator {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #666;
+  font-family: "Courier New", Courier, monospace;
+  min-width: 160px;
+  text-align: center;
+}
+
+/* Botones secundarios (reset y fullscreen): más discretos */
+.va-book-controls .va-reset,
+.va-book-controls .va-fullscreen {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #777;
+  font-size: 10px;
+}
+
+.va-book-controls .va-reset:hover,
+.va-book-controls .va-fullscreen:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* ============================================================
+   ÍNDICE: apertura, legibilidad y versión para celular
+   ============================================================ */
+.va-cosmos-body a.nav-axis { text-decoration: none; color: #7d7d7d; }
+.va-cosmos-body a.nav-axis:hover, .va-cosmos-body a.nav-axis:focus-visible {
+  color: #fff; letter-spacing: 5px; outline: none;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+.va-cosmos-body .subtitle { color: #8a8a8a; letter-spacing: 4px; }
+.va-cosmos-body .coordinates { color: #757575; }
+.va-cosmos-body #lat-val, .va-cosmos-body #long-val { color: #aaa; }
+
+/* Apertura: la retícula se traza, luego aparecen título y ejes */
+.va-cosmos-body .line-v { animation: va-trace-v 1.4s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+.va-cosmos-body .line-h { animation: va-trace-h 1.4s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+.va-cosmos-body .info-block { animation: va-appear 1.4s 0.7s ease-out backwards; }
+.va-cosmos-body a.nav-axis { animation: va-appear 1s 1.2s ease-out backwards; }
+@keyframes va-trace-v { from { transform: scaleY(0); } }
+@keyframes va-trace-h { from { transform: scaleX(0); } }
+@keyframes va-appear { from { opacity: 0; } }
+
+body.va-eclipsing .central-mandala,
+body.va-eclipsing .nav-axis { transition: opacity 0.35s ease; }
+
+/* Celular: mandala arriba, los ocho ejes en lista legible */
+@media (max-width: 760px) {
+  .va-cosmos-body { flex-direction: column; justify-content: flex-start; }
+  .central-mandala {
+    order: -1; flex: none; width: 100%; height: 400px;
+    display: flex; align-items: center; justify-content: center;
+    transform: none;
+  }
+  .central-mandala h1 { font-size: 1.3rem; }
+  .va-cosmos-body .circle-decoration { width: 240px; height: 240px; }
+  .va-cosmos-body .coordinates { font-size: 9px; letter-spacing: 0; }
+  .va-cosmos-body .line-h { position: absolute; top: 200px; }
+  .va-cosmos-body .line-v { position: absolute; height: 400px; }
+  .va-cosmos-body a.nav-axis {
+    position: relative; inset: auto; transform: none;
+    box-sizing: border-box; width: 100%; padding: 15px 24px;
+    font-size: 11px; letter-spacing: 1px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .va-cosmos-body a.nav-axis:hover, .va-cosmos-body a.nav-axis:focus-visible { letter-spacing: 2px; }
+  .va-cosmos-body a.axis-n { order: 1; } .va-cosmos-body a.axis-s { order: 2; }
+  .va-cosmos-body a.axis-e { order: 3; } .va-cosmos-body a.axis-w { order: 4; }
+  .va-cosmos-body a.axis-se { order: 5; } .va-cosmos-body a.axis-nw { order: 6; }
+  .va-cosmos-body a.axis-ne { order: 7; } .va-cosmos-body a.axis-bookbinding { order: 8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .va-cosmos-body .line-v, .va-cosmos-body .line-h, .va-cosmos-body .info-block, .va-cosmos-body a.nav-axis { animation: none; }
+}
+
+/* ============================================================
+   LIBRO DE FOTOGRAFÍA (js/libro.js)
+   ============================================================ */
+
+.va-book {
+  width: 100%;
+  margin: 0 auto 30px auto;
+}
+
+.va-stage {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y; /* deslizar pasa la página, subir y bajar sigue moviendo la web */
+}
+
+.va-stage canvas {
+  display: block;
+}
+
+.va-stage:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.va-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.va-project-header {
+  margin-bottom: 10px;
+}
+
+.va-meta,
+.va-book-indicator {
+  color: #888;
+}
+
+.va-book-controls {
+  margin-top: 5px;
+}
+
+.va-book-controls button:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.va-book.va-fs-active .va-stage {
+  outline: none;
+}
+
+.va-book.va-fs-active {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  width: 100%;
+  margin: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.va-fs-lock,
+.va-fs-lock body {
+  overflow: hidden !important;
+}
+
+.va-terminal-footer {
+  margin-top: 30px;
+}
+
+.va-project-group:not(:last-child)::after {
+  content: none;
+}
+
+@media (max-width: 700px) {
+  .va-page-wrapper {
+    padding: 90px 0 30px;
+  }
+  .va-project-title {
+    font-size: 18px;
+    letter-spacing: 6px;
+  }
+  .va-meta {
+    letter-spacing: 2px;
+  }
+  .va-terminal-footer {
+    letter-spacing: 1px;
+  }
+  .va-book-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 6%;
+  }
+  .va-book-controls button {
+    font-size: 11px;
+    letter-spacing: 1px;
+    min-height: 44px;
+  }
+  .va-book-indicator {
+    order: -1;
+    grid-column: 1 / -1;
+    font-size: 11px;
+  }
+  .va-prev {
+    order: 1;
+  }
+  .va-next {
+    order: 2;
+  }
+  .va-reset {
+    order: 3;
+  }
+  .va-fullscreen {
+    order: 4;
+  }
+}
+
+/* ============================================================
+   PÁGINAS DE SECCIÓN (música, literatura, cine, thoughts, bookbinding)
+   ============================================================ */
+
+.sc-body {
+  display: block;
+  animation: va-dawn 1s ease-out;
+}
+
+#seccion-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sc-return {
+  position: fixed;
+  top: 30px;
+  left: 30px;
+  z-index: 100;
+  padding: 10px 15px;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.sc-return:hover,
+.sc-return:focus-visible {
+  color: #fff;
+  border-color: #fff;
+  outline: none;
+}
+
+.sc-page {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 26vh 40px 120px;
+}
+
+.sc-id {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+.sc-header h1 {
+  margin: 18px 0 0;
+  font-size: clamp(22px, 4vw, 34px);
+  letter-spacing: 0.35em;
+}
+
+.sc-pending {
+  margin: 60px 0 0;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #888;
+  animation: sc-signal 3.2s ease-in-out infinite;
+}
+
+.sc-page:has(.sc-entry) .sc-pending {
+  display: none;
+}
+
+@keyframes sc-signal {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.sc-entry {
+  max-width: 560px;
+  margin-top: 70px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sc-entry h2 {
+  margin: 12px 0 18px;
+  font-size: 18px;
+  font-weight: lighter;
+  letter-spacing: 2px;
+}
+
+.sc-entry p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #bbb;
+}
+
+.sc-entry a {
+  color: #fff;
+}
+
+.sc-entry img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 760px) {
+  .sc-return {
+    top: 20px;
+    left: 20px;
+  }
+  .sc-page {
+    padding: 58vh 24px 80px;
+  }
+  .sc-header h1 {
+    letter-spacing: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-body,
+  .sc-pending {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   FONDOS ANIMADOS
+   ============================================================ */
+
+#origami-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* El texto del selector se lee sobre la lámina en movimiento */
+.origami-body .selector-option h2,
+.origami-body .selector-option .tech-id {
+  text-shadow: 0 0 6px #000, 0 0 16px #000, 0 0 30px #000;
+}
+
+.origami-body .selector-option .tech-id {
+  font-size: 10px;
+  color: #bbb;
+}
+
+.origami-body .selector-option:hover h2 {
+  color: #fff;
+}
+
+.origami-body .selector-return {
+  background: rgba(0, 0, 0, 0.7);
+  padding-bottom: 8px;
+}
+
+.origami-body .selector-return span {
+  color: #bbb;
+}
+
+.origami-body .gallery-container,
+.origami-body .selector-overlay {
+  animation: va-dawn 0.8s ease-out;
+}
+
+.about-container,
+.va-page-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* Halo negro: el texto se lee aunque pase un planeta por detrás */
+.nav-axis,
+.central-mandala,
+.about-container,
+.sc-page,
+.va-project-header {
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 12px #000;
+}
+
+.nav-axis {
+  white-space: nowrap;
+}
+
+/* Pantallas medianas: los nombres largos del menú no se tocan */
+@media (min-width: 761px) and (max-width: 1240px) {
+  .va-cosmos-body a.nav-axis,
+  .va-cosmos-body a.nav-axis:hover,
+  .va-cosmos-body a.nav-axis:focus-visible {
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (max-width: 760px) {
+  .origami-body .selector-overlay.origami-theme {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .origami-body .selector-line {
+    width: 50vw;
+    height: 1px;
+  }
+  .origami-body .selector-option h2 {
+    letter-spacing: 5px;
+  }
+  .origami-body .selector-return {
+    width: 80vw;
+  }
+  .origami-body .selector-return span {
+    letter-spacing: 2px;
+  }
+  .origami-body .back-nav {
+    top: 14px;
+    padding: 10px 8px;
+    letter-spacing: 0;
+  }
+  .origami-body .nav-left {
+    left: 12px;
+  }
+  .origami-body .nav-right {
+    right: 12px;
+  }
+  .about-container {
+    margin-top: 110px;
+    padding: 0 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .origami-body .gallery-container,
+  .origami-body .selector-overlay {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   VISOR DE DISEÑOS PROPIOS (js/visor.js)
+   ============================================================ */
+
+.origami-body .pieza img {
+  cursor: zoom-in;
+}
+
+.origami-body .pieza img:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 6px;
+}
+
+.visor {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 36px 5vw 20px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.95);
+  color: #fff;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.visor::backdrop {
+  background: #000;
+}
+
+.visor[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 20px 56px;
+}
+
+.visor-foto {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 0;
+}
+
+.visor-foto img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.visor-texto {
+  min-height: 0;
+  overflow-y: auto; /* solo se usa si el texto es muy largo */
+  display: flex;
+  outline: none;
+}
+
+.visor-texto .pieza-ficha {
+  margin: auto 0;
+  width: 100%;
+}
+
+.visor-texto .pieza-ficha::before {
+  content: attr(data-ref);
+}
+
+.visor-barra {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #999;
+}
+
+.visor-barra button,
+.coment button {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ddd;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 2px;
+  min-height: 40px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.visor-barra button:hover,
+.visor-barra button:focus-visible,
+.coment button:hover,
+.coment button:focus-visible {
+  color: #fff;
+  border-color: #fff;
+  outline: none;
+}
+
+.visor-barra button:disabled,
+.coment button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.visor-entra .visor-foto img,
+.visor-entra .pieza-ficha {
+  animation: va-dawn 0.5s ease-out;
+}
+
+/* Celular: foto arriba y texto debajo, en la misma pantalla */
+@media (max-width: 760px) {
+  .visor {
+    padding: 14px 18px;
+  }
+  .visor[open] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0.8fr) minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+  .visor-foto {
+    justify-content: center;
+  }
+  .visor-texto .pieza-ficha {
+    margin: 0;
+  }
+  .visor-texto h2 {
+    margin: 8px 0 12px;
+    font-size: 20px;
+  }
+  .visor-texto dl {
+    padding: 10px 0;
+    margin-bottom: 12px;
+    gap: 5px 18px;
+  }
+  .visor-texto p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .visor-barra {
+    gap: 12px;
+    letter-spacing: 0;
+  }
+  .visor-barra button {
+    padding: 0 12px;
+    letter-spacing: 0;
+  }
+}
+
+/* ============================================================
+   COMENTARIOS (js/comentarios.js)
+   ============================================================ */
+
+.coment {
+  margin-top: 28px;
+  font-size: 14px;
+}
+
+.coment-sitio {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+
+.coment-sitio .coment-abrir {
+  display: block;
+  margin: 0 auto;
+}
+
+.coment-panel {
+  margin-top: 18px;
+  padding: 22px;
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.coment-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coment-lista li {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.coment-quien,
+.coment-form label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #999;
+}
+
+.coment .coment-lista p {
+  margin: 8px 0 0;
+  color: #d0d0d0;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.coment-form label {
+  margin-bottom: 16px;
+}
+
+.coment-form input,
+.coment-form textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px; /* menos de 16px hace que el iPhone acerque la página */
+  resize: vertical;
+}
+
+.coment-form input:focus,
+.coment-form textarea:focus {
+  border-color: #fff;
+  outline: none;
+}
+
+.coment-form .coment-trampa {
+  position: absolute;
+  left: -9999px;
+}
+
+.coment .coment-nota,
+.coment .coment-estado {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #999;
+}
+
+.coment .coment-estado:empty {
+  display: none;
+}
+
+.coment .coment-estado {
+  color: #fff;
 }

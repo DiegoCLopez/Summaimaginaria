@@ -3,246 +3,176 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sugiura | Own Designs</title>
+    <title>Sugiura | Archivo de origami</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="origami-body">
+    <!-- Fondo animado: js/origami.js -->
+    <canvas id="origami-canvas" aria-hidden="true"></canvas>
+
     <div id="selector-spatial" class="selector-overlay origami-theme">
       <div class="selector-option" onclick="openGallery('own')">
         <span class="tech-id">SUBDIV_05.1</span>
-        <h2>OWN DESIGNS</h2>
+        <h2>DISEÑOS PROPIOS</h2>
       </div>
 
       <div class="selector-line"></div>
 
       <div class="selector-option" onclick="openGallery('folds')">
         <span class="tech-id">SUBDIV_05.2</span>
-        <h2>MY FOLDS</h2>
+        <h2>MIS PLEGADOS</h2>
       </div>
 
       <div
         class="selector-return"
         onclick="window.location.href = 'index.html'"
       >
-        <span>[ 00 ] RETURN_TO_CENTER</span>
+        <span>[ 00 ] VOLVER_AL_CENTRO</span>
       </div>
     </div>
 
-    <main id="own" class="gallery-container">
-      <nav
-        id="btn-back-own"
-        class="back-nav nav-left"
-        style="display: none"
-        onclick="closeGallery()"
-      >
-        [ ← BACK_TO_CATEGORIES ]
+    <!-- ==================== DISEÑOS PROPIOS ==================== -->
+    <main id="own" class="gallery-container" style="display: none">
+      <nav class="back-nav nav-left" onclick="closeGallery()">
+        [ ← VOLVER_A_CATEGORÍAS ]
       </nav>
-
       <nav
-        id="btn-return-home"
         class="back-nav nav-right"
-        style="display: none"
         onclick="window.location.href = 'index.html'"
       >
-        [ RETURN_TO_CENTER → ]
+        [ VOLVER_AL_CENTRO → ]
       </nav>
 
-      <!-- imagen oso  -->
-      <div class="origami-node">
-        <input type="checkbox" id="node-own-001" class="node-switch" />
-        <label for="node-own-001" class="node-label">
-          <img
-            src="img/Origami/brownBear.png"
-            alt="Brown Bear"
-            class="preview-img"
-          />
-          <div class="node-title">
-            <span class="tech-id">ORIGINAL_DESIGN // REF_001</span>
-            <h3>BROWN BEAR</h3>
-          </div>
-        </label>
-        <div class="node-full-content">
-          <label for="node-own-001" class="close-node">[ CLOSE_X ]</label>
-          <img
-            src="img/Origami/brownBear.png"
-            alt="Brown Bear Ampliado"
-            class="expanded-img"
-          />
-          <div class="content-wrapper">
-            <p>
-              Un diseño original de un oso pardo, plegado a partir de un
-              cuadrado de papel kraft. Este modelo explora la simplificación de
-              formas animales manteniendo la expresividad. Desarrollado en 2023.
-            </p>
-            <label for="node-own-001" class="close-node-bottom"
-              >[ CLOSE_X ]</label
-            >
-          </div>
-        </div>
-      </div>
+      <!-- ✏️ Para agregar un diseño copia un bloque <article> completo y
+           pégalo debajo del último. El número REF se pone solo.
+           Si no tienes un dato, borra su línea <dt>...</dd>. -->
 
-      <!-- Imagen Jack  -->
-
-      <div class="origami-node">
-        <input type="checkbox" id="node-own-002" class="node-switch" />
-        <label for="node-own-002" class="node-label">
-          <img
-            src="img/Origami/Jack.jpg"
-            alt="Jack el Perro"
-            class="preview-img"
-          />
-          <div class="node-title">
-            <span class="tech-id">ORIGINAL_DESIGN // REF_002</span>
-            <h3>JACK</h3>
-          </div>
-        </label>
-        <div class="node-full-content">
-          <label for="node-own-002" class="close-node">[ CLOSE_X ]</label>
-          <img
-            src="img/Origami/Jack.jpg"
-            alt="Jack Ampliado"
-            class="expanded-img"
-          />
-          <div class="content-wrapper">
-            <p>
-              Jack es un diseño de perro terrier, caracterizado por sus orejas
-              puntiagudas y su postura alerta. Plegado con papel washi. Un
-              desafío en la representación de la vitalidad animal a través del
-              origami. Creado en 2024.
-            </p>
-            <label for="node-own-002" class="close-node-bottom"
-              >[ CLOSE_X ]</label
-            >
-          </div>
+      <article class="pieza">
+        <img src="img/Origami/web/brownBear.webp" alt="Oso pardo de origami" />
+        <div class="pieza-ficha">
+          <h2>OSO PARDO</h2>
+          <dl>
+            <dt>PAPEL</dt><dd>Kraft, un cuadrado</dd>
+            <dt>AÑO</dt><dd>2023</dd>
+          </dl>
+          <p>
+            Un diseño original de un oso pardo, plegado a partir de un cuadrado
+            de papel kraft. Este modelo explora la simplificación de formas
+            animales manteniendo la expresividad. Desarrollado en 2023.
+          </p>
         </div>
-      </div>
+      </article>
+
+      <article class="pieza">
+        <img
+          src="img/Origami/web/Jack.webp"
+          alt="Calabaza de Halloween de origami, naranja y morada"
+        />
+        <div class="pieza-ficha">
+          <h2>JACK</h2>
+          <!-- El texto anterior hablaba de un perro terrier en papel washi
+               (2024), pero la foto es una calabaza. Agrega papel y año:
+               <dl>
+                 <dt>PAPEL</dt><dd>...</dd>
+                 <dt>AÑO</dt><dd>...</dd>
+               </dl> -->
+          <p>Una calabaza de Halloween en dos colores, naranja y morado.</p>
+        </div>
+      </article>
     </main>
 
-    <!-- MY FOLDS  -->
-
-    <main
-      id="folds"
-      class="gallery-container book-layout"
-      style="display: none"
-    >
+    <!-- ==================== MIS PLEGADOS ==================== -->
+    <main id="folds" class="gallery-container" style="display: none">
       <nav class="back-nav nav-left" onclick="closeGallery()">
-        [ ← BACK_TO_CATEGORIES ]
+        [ ← VOLVER_A_CATEGORÍAS ]
       </nav>
       <nav
         class="back-nav nav-right"
         onclick="window.location.href = 'index.html'"
       >
-        [ RETURN_TO_CENTER → ]
+        [ VOLVER_AL_CENTRO → ]
       </nav>
 
-      <section class="time-range-block">
-        <header class="range-header">
-          <span class="tech-id">TIMELINE_REF // 2025.A</span>
-          <h2>ENERO — JULIO 2025</h2>
+      <!-- Un libro por periodo. Para otro periodo copia todo este <section>. -->
+      <section class="periodo">
+        <header class="va-project-header">
+          <span class="va-meta">LÍNEA_DE_TIEMPO // 2025.A</span>
+          <h2 class="va-project-title">ENERO — JULIO 2025</h2>
         </header>
 
-        <!-- Azure dragon  -->
-        <div class="book-container">
-          <div class="book-wrapper" id="book-2025A">
-            <div class="book-page active">
-              <img src="img/Origami/Azure_Dragon.png" alt="Plegado 1" />
-              <div class="page-info">
-                <span class="page-num">01/04</span>
-                <p>
-                  Descripción técnica del plegado o nombre del autor original.
-                </p>
-              </div>
-            </div>
+        <div class="va-book" data-stitch="yotsume">
+          <template class="va-cover-template">
+            <span class="va-meta">MIS_PLEGADOS // 2025.A</span>
+            <h2 class="va-cover-title">ENERO — JULIO 2025</h2>
+            <p class="va-cover-text">
+              Plegados de modelos creados por otros diseñadores. La ficha de
+              cada pieza acredita al autor del diseño original.
+            </p>
+          </template>
 
-            <!-- Riding horse -->
+          <template class="va-piezas">
+            <!-- ✏️ Para agregar un plegado copia un bloque <article> y
+                 pégalo debajo del último. El índice y la numeración se
+                 actualizan solos. Escribe cada dato entre <dd> y </dd>;
+                 los que dejes vacíos no se muestran. -->
 
-            <div class="book-page">
-              <img src="img/Origami/Riding_horse.png" alt="Plegado 2" />
-              <div class="page-info">
-                <span class="page-num">02/04</span>
-                <p>Detalles del papel utilizado y técnica aplicada.</p>
-              </div>
-            </div>
-          </div>
+            <article class="va-pieza" data-foto="img/Origami/web/Azure_Dragon.webp">
+              <h3>DRAGÓN AZUR</h3>
+              <dl>
+                <dt>DISEÑO</dt><dd></dd>
+                <dt>PAPEL</dt><dd></dd>
+                <dt>TÉCNICA</dt><dd></dd>
+              </dl>
+              <p></p>
+            </article>
 
-          <div class="book-controls">
-            <button onclick="prevPage('book-2025A')">[ PREV_PAGE ]</button>
-            <div class="book-divider"></div>
-            <button onclick="nextPage('book-2025A')">[ NEXT_PAGE ]</button>
-          </div>
+            <article class="va-pieza" data-foto="img/Origami/web/Riding_horse.webp">
+              <h3>JINETE A CABALLO</h3>
+              <dl>
+                <dt>DISEÑO</dt><dd></dd>
+                <dt>PAPEL</dt><dd></dd>
+                <dt>TÉCNICA</dt><dd></dd>
+              </dl>
+              <p></p>
+            </article>
+          </template>
         </div>
+
+        <div class="coment-sitio" data-comentarios="plegados/2025-a"></div>
       </section>
     </main>
 
     <script>
-      function openGallery(id) {
-        // 1. Ocultar el selector principal de categorías
-        document.getElementById("selector-spatial").style.display = "none";
+      const TITULOS = {
+        own: "Sugiura | Diseños propios",
+        folds: "Sugiura | Mis plegados",
+      };
 
-        // 2. Ocultar todas las galerías primero para limpiar la vista
+      function openGallery(id) {
+        document.getElementById("selector-spatial").style.display = "none";
         document.getElementById("own").style.display = "none";
         document.getElementById("folds").style.display = "none";
-
-        // 3. Mostrar la galería que el usuario eligió
-        const targetGallery = document.getElementById(id);
-        targetGallery.style.display = "flex";
-
-        // 4. Mostrar los dos botones de navegación superior (Back y Return)
-        document.getElementById("btn-back-own").style.display = "block";
-        document.getElementById("btn-return-home").style.display = "block";
-
-        // 5. Cambiar el fondo del body y el título de la pestaña según la categoría
-        if (id === "own") {
-          document.body.className = "origami-body own-designs-active";
-          document.title = "Sugiura | Own Designs";
-        } else if (id === "folds") {
-          document.body.className = "origami-body my-folds-active";
-          document.title = "Sugiura | My Folds";
-        }
+        document.getElementById(id).style.display = "flex";
+        // La clase del body le dice a js/origami.js qué fondo dibujar
+        document.body.className =
+          "origami-body " +
+          (id === "own" ? "own-designs-active" : "my-folds-active");
+        document.title = TITULOS[id];
+        window.scrollTo(0, 0);
       }
 
       function closeGallery() {
-        // 1. Mostrar de nuevo el selector principal
         document.getElementById("selector-spatial").style.display = "flex";
-
-        // 2. Ocultar las galerías
         document.getElementById("own").style.display = "none";
         document.getElementById("folds").style.display = "none";
-
-        // 3. Ocultar los dos botones de navegación superior
-        document.getElementById("btn-back-own").style.display = "none";
-        document.getElementById("btn-return-home").style.display = "none";
-
-        // 4. Restaurar el fondo original y el título
         document.body.className = "origami-body";
-        document.title = "Sugiura | Origami Archive";
-      }
-
-      function nextPage(bookId) {
-        const book = document.getElementById(bookId);
-        const pages = book.querySelectorAll(".book-page");
-        let activeIndex = Array.from(pages).findIndex((p) =>
-          p.classList.contains("active"),
-        );
-
-        if (activeIndex < pages.length - 1) {
-          pages[activeIndex].classList.remove("active");
-          pages[activeIndex + 1].classList.add("active");
-        }
-      }
-
-      function prevPage(bookId) {
-        const book = document.getElementById(bookId);
-        const pages = book.querySelectorAll(".book-page");
-        let activeIndex = Array.from(pages).findIndex((p) =>
-          p.classList.contains("active"),
-        );
-
-        if (activeIndex > 0) {
-          pages[activeIndex].classList.remove("active");
-          pages[activeIndex - 1].classList.add("active");
-        }
+        document.title = "Sugiura | Archivo de origami";
       }
     </script>
+    <script src="js/libro.js"></script>
+    <script src="js/cielo.js"></script>
+    <script src="js/origami.js"></script>
+    <script src="js/visor.js"></script>
+    <script src="js/comentarios.js"></script>
   </body>
 </html>

@@ -3,42 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About - Diego López</title>
+    <title>Sobre mí - Diego López</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="constellation-view">
+    <canvas id="seccion-canvas" aria-hidden="true"></canvas>
+
     <nav class="nav-axis axis-n" onclick="window.location.href = 'index.html'">
-      [ 00 ] RETURN_TO_CENTER
+      [ 00 ] VOLVER_AL_CENTRO
     </nav>
 
     <main class="about-container">
       <section class="profile-header">
-        <span class="tech-id">// PROFILE_DATA_SHEET</span>
+        <span class="tech-id">// FICHA_DE_PERFIL</span>
         <h1>DIEGO LÓPEZ</h1>
         <p class="profile-bio">
-          estudiante y explorador de estructuras. mi trabajo se desarrolla en la
-          intersección entre la formalización lingüística, el diseño técnico de
-          origami y la creación de sistemas digitales. busco la precisión
-          técnica en cada pliegue y en cada línea de código.
+          Mi nombre es Diego y este espacio es ante todo un refugio a las métricas impuestas 
+          por las redes sociales que modifican nuestra intencionalidad al publicar en internet. 
+          En parte también es nostalgia de un internet pre-smartphone social network en el cual 
+          la gente solía tener blogs personales para reflexionar y compartir algo de su vida e intereses, 
+          sin reacciones, sin scroll infinito, sin publicidad, sin estados, por mucho solo comentarios.
+La idea visual la tomé del gran diseñador gráfico Kohei Sugiura y su libro Summa Cosmographica.
         </p>
       </section>
 
       <section class="contact-links">
         <div class="contact-item">
-          <span class="label">MAIL:</span>
-          <a href="mailto:tu-correo@ejemplo.com">tu-correo@ejemplo.com</a>
+          <span class="label">CORREO:</span>
+          <a href="mailto:dcdclopez@gmail.com">dcdclopez@gmail.com</a>
         </div>
         <div class="contact-item">
-          <span class="label">LOCATION:</span>
-          <span>BOGOTÁ, COLOMBIA (4.7110° N / 74.0721° W)</span>
+          <span class="label">UBICACIÓN:</span>
+          <span>BOGOTÁ, COLOMBIA (4.7110° N / 74.0721° O)</span>
         </div>
         <div class="contact-item">
           <span class="label">GITHUB:</span>
-          <a href="https://github.com/tu-usuario" target="_blank"
-            >github.com/tu-usuario</a
+          <a href="https://github.com/DiegoCorreaLopez" target="_blank"
+            >github.com/DiegoCorreaLopez</a
           >
         </div>
       </section>
     </main>
+
+    <script src="js/cielo.js"></script>
+    <script src="js/seccion.js"></script>
   </body>
 </html>
