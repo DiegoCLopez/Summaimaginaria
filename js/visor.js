@@ -1,12 +1,13 @@
 /* ============================================================
-   VISOR — amplía una pieza de Diseños propios
+   VISOR — amplía una pieza de Diseños propios o Mis plegados
    La foto y su ficha se ven juntas, ajustadas a la pantalla.
    Flechas para pasar de pieza, Esc o clic afuera para cerrar.
    Toma los datos de cada <article class="pieza"> de origami.html.
    ============================================================ */
 (function () {
-  var pieces = [].slice.call(document.querySelectorAll(".pieza"));
-  if (!pieces.length || !window.HTMLDialogElement) return;
+  var all = [].slice.call(document.querySelectorAll(".pieza"));
+  var pieces = []; // las de la galería abierta
+  if (!all.length || !window.HTMLDialogElement) return;
   var now = 0;
 
   var box = document.createElement("dialog");
@@ -29,7 +30,7 @@
     var source = pieces[now].querySelector("img"), card = pieces[now].querySelector(".pieza-ficha").cloneNode(true);
     img.src = source.src;
     img.alt = source.alt;
-    card.dataset.ref = "DISEÑO_ORIGINAL // REF_" + pad(now + 1);
+    card.dataset.ref = (pieces[now].closest("#folds") ? "PLEGADO" : "DISEÑO_ORIGINAL") + " // REF_" + pad(now + 1);
     text.replaceChildren(card);
     text.scrollTop = 0;
     box.querySelector(".visor-barra span").textContent = pad(now + 1) + " / " + pad(pieces.length);
@@ -40,12 +41,17 @@
     box.classList.add("visor-entra");
   }
 
-  pieces.forEach(function (p, i) {
+  all.forEach(function (p) {
     var photo = p.querySelector("img");
     photo.tabIndex = 0;
     photo.setAttribute("role", "button");
     photo.setAttribute("aria-label", "Ampliar: " + photo.alt);
-    function open() { show(i); box.showModal(); document.documentElement.classList.add("va-fs-lock"); }
+    function open() {
+      pieces = all.filter(function (o) { return o.parentNode === p.parentNode; });
+      show(pieces.indexOf(p));
+      box.showModal();
+      document.documentElement.classList.add("va-fs-lock");
+    }
     photo.addEventListener("click", open);
     photo.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }

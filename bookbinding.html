@@ -14,7 +14,7 @@
     <main class="sc-page">
       <header class="sc-header">
         <span class="sc-id">[ 08 ] PÁGINAS_COSIDAS</span>
-        <h1>ENCUADERNACIÓN</h1>
+        <h1>ENCUADERNACIÓN JAPONESA</h1>
       </header>
 
       <!-- Este aviso desaparece solo cuando agregas la primera entrada -->
@@ -23,21 +23,50 @@
       <section class="sc-entries">
         <!-- ✏️ AGREGA_AQUI tus entradas, la más reciente arriba.
              Copia el bloque <article> de abajo, pégalo DEBAJO de este
-             comentario y cambia los textos. La línea <img> es opcional:
-             bórrala si la entrada no lleva imagen. El id debe ser distinto
-             en cada entrada (sin espacios ni tildes): guarda sus comentarios.
+             comentario y cambia los textos. No borres nada más.
+
+             data-folder  carpeta con las fotos de ese libro
+             data-count   cuántas fotos hay en la carpeta
+             La foto 01.webp es la portada; las demás van en orden.
+             Para mostrarlas de la última a la primera agrega
+             data-orden="inverso": la última será la portada. Para otro
+             orden escribe los números: data-orden="5 4 3 2 1 6 7".
+             El id debe ser distinto en cada entrada (sin espacios ni
+             tildes): guarda sus comentarios.
 
         <article class="sc-entry" id="nombre-unico">
           <span class="sc-id">ENCUADERNACIÓN // AÑO</span>
           <h2>Nombre del libro</h2>
-          <img src="img/bookbinding/01.webp" alt="Describe la imagen" loading="lazy" />
-          <p>Escribe aquí tu texto.</p>
+          <p>Escribe aquí tu comentario sobre el proceso.</p>
+          <div class="va-book" data-portada="foto" data-folder="img/bookbinding/nombre-unico" data-count="6"></div>
         </article>
         -->
+        <article class="sc-entry" id="amanecer">
+          <span class="sc-id">1ro de enero//2027</span>
+          <h2>Amanecer</h2>
+          <!-- ✏️ EDITA_AQUI: tu comentario sobre el proceso. Para otro párrafo, agrega otro <p>...</p> -->
+          <p>Al ser esta mi primera entrada de esta sección me siento en la necesidad de responder a la pregunta: 
+            ¿por qué encuadernación japonesa? En realidad la encuadernación es un universo propio y por ende tiene 
+            muchos estilos, técnicas, materiales, etc.; sin embargo, la encuadernación japonesa tiene algo particular
+            que me llama mucho la atención: sus patrones geométricos en costura expuesta. </p>
+            <p>Tal vez yo quiera complicar las cosas y verlo como más extenso que las 4 costuras tradicionales (que son maravillosas) y si lo hago es 
+            porque alguien lo hizo antes que yo: debo dar créditos al respecto a 
+            <a href="https://beccamakingfaces.com/" target="_blank" rel="noopener">beccamakingfaces</a>, no sé si ella sigue
+            activa, pero dedicó muchos años a compartir tips y costuras propias con su proceso que me han maravillado y
+            sobre las cuales he aprendido mucho.</p>
+            <p>Ahora sí, Amanecer nace con la idea de "un nuevo comienzo", no porque quiera empezar mi vida desde cero o algo por el estilo,
+              simplemente porque hoy comienza el 2027 y es la oportunidad perfecta para compartir algo simbólico con un nuevo ciclo. Aprovecho
+              para desearles un feliz año y esperemos este año tenga ese aire: el de un amanecer de un día de verano. <br>
+              Dale clic al cuadernillo para ver el proceso. <br>
+              ¡Saludos!
+            </p>
+          <div class="va-book" data-portada="foto" data-folder="img/bookbinding" data-count="7" data-orden="5 4 3 2 1 6 7"></div>
+        </article>
       </section>
     </main>
 
     <script src="js/figuras.js"></script>
+    <script src="js/libro.js"></script>
     <script src="js/cielo.js"></script>
     <script src="js/seccion.js"></script>
     <script src="js/comentarios.js"></script>

@@ -12,6 +12,16 @@
    Orden: portada negra cosida, prólogo, fotos, colofón y contraportada.
    El prólogo sale del <template class="va-cover-template">.
 
+   CUADERNILLO, se configura en bookbinding.html:
+     data-portada="foto"  la foto 01 es la portada, sin costura dibujada
+     data-orden="inverso" muestra las fotos de la última a la primera:
+                          la última es la portada
+     data-orden="5 4 3 2 1 6 7" las muestra en ese orden exacto; la
+                          primera de la lista es la portada
+     data-folder, data-count y data-ext funcionan igual.
+   Orden: foto 01 en la portada, las demás fotos y contraportada negra.
+   No lleva prólogo: el título sale del <h2> de la entrada.
+
    LIBRO DE PIEZAS, se configura en origami.html:
      cada <article class="va-pieza"> dentro de <template class="va-piezas">
      crea dos páginas enfrentadas: la foto y su ficha. El índice, la
@@ -58,13 +68,20 @@
     var list = book.querySelector(".va-piezas");
     var pieces = list ? [].slice.call(list.content.querySelectorAll(".va-pieza")) : null;
     var count = pieces ? pieces.length : parseInt(book.dataset.count, 10);
+    var order = (book.dataset.orden || "").match(/\d+/g); // lista de fotos en un orden propio
+    if (order && !pieces) count = order.length;
     var ext = book.dataset.ext || "webp";
-    var tpl = book.querySelector(".va-cover-template").content;
+    var cuaderno = book.dataset.portada === "foto";
+    var tplEl = book.querySelector(".va-cover-template");
+    var tpl = tplEl ? tplEl.content : document.createDocumentFragment();
     var stitch = book.dataset.stitch || "yotsume";
     /* fotos:  portada, prólogo, fotos, colofón, contraportada
-       piezas: portada, presentación, índice, foto y ficha de cada una, contraportada */
-    var n = pieces ? 2 * count + 4 : count + 4 + (count % 2);
-    function pageOf(num) { return pieces ? 2 * num + 1 : num + 1; }
+       piezas: portada, presentación, índice, foto y ficha de cada una, contraportada
+       cuadernillo: foto 01 como portada, fotos, contraportada */
+    var n = pieces ? 2 * count + 4 : cuaderno ? count + 1 + ((count + 1) % 2) : count + 4 + (count % 2);
+    function pageOf(num) { return pieces ? 2 * num + 1 : cuaderno ? num - 1 : num + 1; }
+    function fileOf(num) { return order ? +order[num - 1] : book.dataset.orden === "inverso" ? count + 1 - num : num; }
+    var near = !cuaderno; // un cuadernillo lejano no descarga sus fotos todavía
     var photos = {}, bitmaps = {};
 
     /* --- Estructura --- */
@@ -72,7 +89,8 @@
     stage.className = "va-stage";
     stage.tabIndex = 0;
     stage.setAttribute("role", "group");
-    var title = tpl.querySelector(".va-cover-title").textContent.trim();
+    var entry = book.closest("article");
+    var title = textOf(tpl.querySelector(".va-cover-title") || entry && entry.querySelector("h2"));
     stage.setAttribute("aria-label", "Libro " + title + ". Usa las flechas para pasar las páginas.");
     var cv = document.createElement("canvas");
     cv.setAttribute("aria-hidden", "true");
@@ -152,7 +170,7 @@
         photos[i] = im;
         im.onload = function () { im.ready = true; delete bitmaps[pageOf(i)]; wake(); };
         im.onerror = function () { im.failed = true; delete bitmaps[pageOf(i)]; wake(); };
-        im.src = pieces ? pieces[i - 1].dataset.foto : folder + "/" + pad(i) + "." + ext;
+        im.src = pieces ? pieces[i - 1].dataset.foto : folder + "/" + pad(fileOf(i)) + "." + ext;
       }
       return photos[i];
     }
@@ -165,7 +183,12 @@
       var board = i === 0 || i === n - 1;
       g.fillStyle = board ? "#000" : PAPER;
       g.fillRect(0, 0, w, h);
-      if (board) paintBoard(g, w, h, i > 0 && !single);
+      if (cuaderno) {
+        if (i === 0) paintCover(g, w, h);
+        else if (i < count) paintPhoto(g, w, h, i, i + 1);
+        else if (!board) paintEnd(g, w, h);
+      }
+      else if (board) paintBoard(g, w, h, i > 0 && !single);
       else if (i === 1) paintPrologue(g, w, h);
       else if (pieces && i === 2) paintIndex(g, w, h);
       else if (pieces && i > 2) {
@@ -173,10 +196,7 @@
         else paintCard(g, w, h, (i - 2) / 2);
       }
       else if (i > 1 && i <= count + 1) paintPhoto(g, w, h, i, i - 1);
-      else if (i === count + 2) {
-        g.textAlign = "center"; g.fillStyle = "#777";
-        spaced(g, "[ FIN_DEL_VOLUMEN ]", w / 2, h / 2, w * 0.024, 0.3);
-      }
+      else if (i === count + 2) paintEnd(g, w, h);
       /* pliegue hacia el lomo */
       var right = i < 0 || single || i % 2 === 0;
       var s = g.createLinearGradient(right ? 0 : w, 0, right ? w : 0, 0);
@@ -209,6 +229,27 @@
       g.restore();
     }
 
+    function paintEnd(g, w, h) {
+      g.textAlign = "center"; g.fillStyle = "#777";
+      spaced(g, "[ FIN_DEL_VOLUMEN ]", w / 2, h / 2, w * 0.024, 0.3);
+    }
+
+    /* Portada con foto: llena la tapa. Si para eso hubiera que recortar
+       más de una cuarta parte, la foto se muestra completa sobre negro. */
+    function paintCover(g, w, h) {
+      var im = photo(1);
+      if (!im.ready) {
+        g.fillStyle = "#777";
+        spaced(g, im.failed ? "[ SIN_IMAGEN " + pad(fileOf(1)) + " ]" : "[ CARGANDO ]", w / 2, h / 2, w * 0.03, 0.3);
+        return;
+      }
+      var kx = w / im.naturalWidth, ky = h / im.naturalHeight;
+      var k = Math.min(kx, ky) / Math.max(kx, ky) >= 0.75 ? Math.max(kx, ky) : Math.min(kx, ky);
+      var iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+      g.imageSmoothingQuality = "high";
+      g.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih);
+    }
+
     function paintPhoto(g, w, h, i, num) {
       var im = photo(num), m = w * 0.055, foot = w * 0.03;
       if (im.ready) {
@@ -223,7 +264,7 @@
         g.shadowColor = "transparent";
       } else {
         g.fillStyle = "#666";
-        spaced(g, im.failed ? "[ SIN_IMAGEN " + pad(num) + " ]" : "[ CARGANDO ]", w / 2, h / 2, w * 0.022, 0.3);
+        spaced(g, im.failed ? "[ SIN_IMAGEN " + pad(fileOf(num)) + " ]" : "[ CARGANDO ]", w / 2, h / 2, w * 0.022, 0.3);
       }
       g.fillStyle = "rgba(255,255,255,0.5)";
       g.font = Math.max(9 * dpr, w * 0.018) + "px " + MONO;
@@ -457,7 +498,7 @@
     }
 
     function draw() {
-      if (!pw) return;
+      if (!pw || !near) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       var L = maxF();
@@ -469,7 +510,7 @@
       if (turn) drawLeaf(turn);
       /* deja listas las páginas vecinas y libera las lejanas */
       var here = single ? f : 2 * f;
-      var first = pieces ? Math.floor(here / 2) - 2 : here - 4, last = pieces ? Math.ceil(here / 2) + 2 : here + 3;
+      var first = pieces ? Math.floor(here / 2) - 2 : here - 4, last = pieces ? Math.ceil(here / 2) + 2 : here + (cuaderno ? 4 : 3);
       for (var i = Math.max(1, first); i <= Math.min(count, last); i++) photo(i);
       Object.keys(bitmaps).forEach(function (k) { if (k >= 0 && Math.abs(k - here) > 7) delete bitmaps[k]; });
       return L;
@@ -559,11 +600,12 @@
     function update() {
       var piece = single ? Math.floor((f - 1) / 2) : f - 1;
       var a = Math.max(1, single ? f - 1 : 2 * f - 2), b = Math.min(count, single ? a : 2 * f - 1);
+      if (cuaderno) { a = single ? f + 1 : 2 * f; b = Math.min(count, single ? a : a + 1); }
       var label = pieces
         ? (f === 0 ? "[ PORTADA // " + pad(count) + "_PIEZAS ]" : f === maxF() ? "[ FIN_DEL_VOLUMEN ]"
           : piece < 1 ? "[ ÍNDICE ]" : "[ " + pad(piece) + " / " + pad(count) + " ]")
         : f === 0 ? "[ PORTADA // " + pad(count) + "_FOTOS ]"
-        : single && f === 1 ? "[ PRÓLOGO ]"
+        : single && f === 1 && !cuaderno ? "[ PRÓLOGO ]"
         : f === maxF() || a > count ? "[ FIN_DEL_VOLUMEN ]"
         : "[ " + pad(a) + (b > a ? "–" + pad(b) : "") + " / " + pad(count) + " ]";
       indicator.textContent = label;
@@ -684,6 +726,13 @@
         if (now && !seen) layout();
         seen = now;
       }).observe(book.parentNode);
+    }
+    if (!near) {
+      if (!window.IntersectionObserver) { near = true; wake(); }
+      else new IntersectionObserver(function (seen, watcher) {
+        if (!seen.some(function (s) { return s.isIntersecting; })) return;
+        near = true; watcher.disconnect(); wake();
+      }, { rootMargin: "500px" }).observe(stage);
     }
     return { key: key, book: book, stage: stage };
   }
