@@ -90,6 +90,12 @@
     stage.tabIndex = 0;
     stage.setAttribute("role", "group");
     var entry = book.closest("article");
+    if (cuaderno && entry) { // los textos van juntos en una columna, el cuadernillo en la otra
+      var column = document.createElement("div");
+      column.className = "sc-texto";
+      [].slice.call(entry.children).forEach(function (el) { if (el !== book) column.appendChild(el); });
+      entry.insertBefore(column, book);
+    }
     var title = textOf(tpl.querySelector(".va-cover-title") || entry && entry.querySelector("h2"));
     stage.setAttribute("aria-label", "Libro " + title + ". Usa las flechas para pasar las páginas.");
     var cv = document.createElement("canvas");
@@ -119,6 +125,7 @@
     var f = 0;          // hojas ya pasadas
     var turn = null;    // hoja en movimiento
     var queue = 0;      // pasos pendientes
+    var beside = false; // cuadernillo al lado del texto (pantalla ancha)
     var shift = 0;      // desplaza el libro para centrarlo cerrado
     var frame = 0, lastT = 0;
 
@@ -131,7 +138,8 @@
     /* --- Tamaño --- */
     function layout() {
       var full = book.classList.contains("va-fs-active");
-      var bw = full ? window.innerWidth : Math.min(book.parentNode.clientWidth, window.innerWidth);
+      var bw = full ? window.innerWidth : Math.min((cuaderno ? book : book.parentNode).clientWidth, window.innerWidth);
+      beside = cuaderno && !full && window.innerWidth >= 1000;
       if (bw < 50) return; // galería cerrada: se mide al abrirla
       var wasSingle = single;
       single = window.innerWidth < 700 && window.innerHeight > window.innerWidth;
@@ -159,6 +167,7 @@
     }
     function restShift(at) {
       if (single) return -0.5;
+      if (beside) return at === 0 ? -1 : 0; // cerrado, se acerca al texto
       return at === 0 ? -0.5 : at === n / 2 ? 0.5 : 0;
     }
     function spineX() { return W / 2 + shift * pw; }

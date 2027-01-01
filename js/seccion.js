@@ -11,6 +11,7 @@
   var ctx = cv.getContext("2d");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var W, H, cx, cy, size;
+  var books = document.querySelector(".sc-entry .va-book"); // los cuadernillos ocupan el lugar de la figura
   var sky = window.crearCielo({ reducido: reduced, galaxiasAlBorde: true });
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -59,6 +60,7 @@
     ctx.beginPath();
     ctx.arc(cx, cy, size * 1.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ease(t / 2.2));
     ctx.stroke();
+    if (books && W >= 1000) return;
 
     var gather = 1 - ease(t / 1.6);
     var pts = fig.p.map(function (p, i) {
